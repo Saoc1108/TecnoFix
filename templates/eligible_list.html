@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h3>Eligible for Abandonment</h3>
+  <form class="toolbar" method="get" action="/eligible/">
+    <input type="text" name="brand" value="{{ request.GET.brand }}" placeholder="Brand (optional)">
+    <input type="number" name="technician_id" value="{{ request.GET.technician_id }}" placeholder="Technician ID (optional)">
+    <input type="number" name="page" value="{{ page }}" min="1">
+    <input type="number" name="page_size" value="{{ page_size }}" min="1" max="200">
+    <button type="submit">Filter</button>
+  </form>
+  <table>
+    <thead>
+      <tr><th>Folio</th><th>Ref Date</th><th>Days</th><th>Status</th><th>Customer</th><th>Device</th>{% if can_mark %}<th>Action</th>{% endif %}</tr>
+    </thead>
+    <tbody>
+      {% for r in records %}
+        <tr>
+          <td>{{ r.folio }}</td>
+          <td>{{ r.ref_date|date:"Y-m-d" }}</td>
+          <td>{{ r.days_since_ref }}</td>
+          <td><span class="pill">{{ r.status }}</span></td>
+          <td>{{ r.customer }}</td>
+          <td>{{ r.device }}</td>
+          {% if can_mark %}
+          <td>
+            <form method="post" action="/os/mark-abandoned/">
+              {% csrf_token %}
+              <input type="hidden" name="os_id" value="{{ r.id }}">
+              <input type="hidden" name="note" value="Marked from eligible list">
+              <button type="submit">Mark Abandoned</button>
+            </form>
+          </td>
+          {% endif %}
+        </tr>
+      {% empty %}
+        <tr><td colspan="{% if can_mark %}7{% else %}6{% endif %}">No eligible records.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <div class="toolbar">
+    {% if has_prev %}
+      <a href="?page={{ page|add:"-1" }}&page_size={{ page_size }}&brand={{ request.GET.brand }}&technician_id={{ request.GET.technician_id }}">Prev</a>
+    {% endif %}
+    <span class="muted">Page {{ page }} of {{ num_pages }}</span>
+    {% if has_next %}
+      <a href="?page={{ page|add:"1" }}&page_size={{ page_size }}&brand={{ request.GET.brand }}&technician_id={{ request.GET.technician_id }}">Next</a>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

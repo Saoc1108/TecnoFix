@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <h3>Create Service Order</h3>
+  <form class="toolbar" method="post" action="/os/create/">
+    {% csrf_token %}
+    <input type="text" name="folio" placeholder="Folio" required>
+    <input type="number" name="device_id" placeholder="Device ID" required>
+    <input type="text" name="customer_failure" placeholder="Customer failure" required>
+    <input type="text" name="initial_diagnostic" placeholder="Initial diagnostic" required>
+    <input type="date" name="date_in" required>
+    <input type="date" name="reception_signed_at" placeholder="Reception signed (optional)">
+    <button type="submit">Create OS</button>
+  </form>
+  <p class="muted">POST /os/create/ (JSON). Use admin to create Customer/Device/Technician first.</p>
+</div>
+{% endblock %}
