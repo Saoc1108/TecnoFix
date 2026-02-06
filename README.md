@@ -52,7 +52,7 @@ Sigue estos pasos para ejecutar el proyecto en tu máquina local:
 * Git.
 
 ### 2. Clonar el Repositorio
-git clone [[https://github.com/Saoc1108/tecnofix.git](https://github.com/Saoc1108/TecnoFix.git)
+git clone [https://github.com/Saoc1108/tecnofix.git](https://github.com/Saoc1108/TecnoFix.git)
 cd tecnofix
 
 ### 3. Configurar el Entorno Virtual
